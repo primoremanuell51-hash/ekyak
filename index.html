@@ -347,7 +347,7 @@
     /* Grid Produtos */
     .grid-produtos {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 32px;
     }
     .produto-card {
@@ -854,6 +854,84 @@
       background: linear-gradient(90deg, #38bdf8, #2563eb);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1px;
     }
+  
+    /* === RESPONSIVIDADE E ALINHAMENTO EKYAK === */
+    html { width: 100%; max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
+    body { width: 100%; max-width: 100%; overflow-x: clip; }
+    img, video, svg, canvas { max-width: 100%; }
+    .container, .secao-extras, .secao-compra-rapida, main { min-width: 0; }
+    .grid-produtos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+    .produto-card, .trans-card, .depoimento-card, .step-card { min-width: 0; }
+    .secao-transformacao { min-width: 0; }
+    .comparacao-box-pro { min-width: 0; }
+    .modal-content { width: min(92vw, 720px); max-width: 720px; max-height: 88vh; overflow-y: auto; }
+    .modal-content img, .modal-preview-box img, .modal-preview-box svg { max-width: 100%; height: auto; }
+    .hero-section h1 { font-size: clamp(2rem, 5vw, 3.2rem); overflow-wrap: anywhere; }
+    .section-title h2, .titulo-secao-centro h2 { overflow-wrap: anywhere; }
+    .transformacao-texto-valor h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+    .site-footer { padding-left: 20px; padding-right: 20px; }
+
+    @media (max-width: 900px) {
+      header { padding: 14px 22px; gap: 14px; flex-wrap: wrap; }
+      .logo-text-img { width: auto; max-width: 100%; }
+      .nav-menu { gap: 14px 20px; flex-wrap: wrap; justify-content: center; }
+      .header-whatsapp { padding: 10px 16px; }
+      .transformacao-layout-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .transformacao-texto-valor { position: static; }
+      .secao-transformacao { padding: 42px 28px; }
+    }
+    @media (max-width: 640px) {
+      header { justify-content: center; padding: 12px 16px; }
+      .logo-container { width: 100%; justify-content: center; }
+      .logo-text-img { height: 48px; }
+      .logo-smoke-letter { font-size: 40px; }
+      .logo-sub { text-align: center; }
+      .nav-menu { width: 100%; gap: 10px 16px; justify-content: center; }
+      .nav-menu a { font-size: .82rem; }
+      .header-whatsapp { width: 100%; justify-content: center; }
+      .hero-section { width: 100%; padding: 54px 18px 34px; }
+      .hero-section h1 { font-size: clamp(2rem, 9vw, 2.65rem); line-height: 1.12; }
+      .hero-section p { font-size: 1rem; }
+      .hero-buttons { width: 100%; gap: 12px; }
+      .hero-buttons a { width: 100%; text-align: center; }
+      .container { margin: 30px auto; padding: 0 16px; }
+      .section-header-row { align-items: stretch; gap: 16px; }
+      .section-title h2 { font-size: 1.7rem; }
+      .filter-buttons { gap: 8px; }
+      .filter-btn { padding: 8px 13px; font-size: .8rem; }
+      .grid-produtos { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .card-body { padding: 20px; }
+      .card-footer { gap: 12px; flex-wrap: wrap; }
+      .secao-transformacao { margin-top: 64px; padding: 30px 18px; border-radius: 20px; }
+      .transformacao-layout-grid { gap: 24px; }
+      .transformacao-texto-valor { gap: 16px; }
+      .transformacao-texto-valor h2 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+      .transformacao-texto-valor p { font-size: 1rem; }
+      .trans-grid-lateral { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .comparacao-box-pro { height: clamp(150px, 48vw, 200px); }
+      .secao-extras { margin-top: 64px; padding-left: 16px; padding-right: 16px; }
+      .titulo-secao-centro { padding-left: 4px; padding-right: 4px; }
+      .titulo-secao-centro h2 { font-size: 1.65rem; }
+      .depoimentos-grid, .steps-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .faq-container { padding-left: 0; padding-right: 0; }
+      .secao-compra-rapida { padding: 40px 16px; }
+      .atendimento-box { flex-direction: column; align-items: stretch; gap: 22px; padding: 24px 18px; }
+      .atendimento-box > div:last-child { width: 100%; }
+      .btn-whatsapp-direto { display: block; width: 100%; text-align: center; }
+      .modal-content { width: calc(100vw - 24px); padding: 22px 16px; }
+      .modal-content > div[style*="display: flex"] { flex-wrap: wrap; }
+      .modal-content > div[style*="display: flex"] > * { min-width: 100%; }
+      .site-footer { padding: 28px 16px; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      .logo-smoke-letter { font-size: 34px; }
+      .nav-menu { gap: 9px 12px; }
+      .nav-menu a { font-size: .76rem; }
+      .card-footer { align-items: stretch; }
+      .btn-comprar { text-align: center; }
+      .secao-transformacao { padding-left: 14px; padding-right: 14px; }
+    }
+
   </style>
 </head>
 <body>
